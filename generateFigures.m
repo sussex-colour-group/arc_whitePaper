@@ -40,6 +40,26 @@ data.PP_excludeRecentTravellers = false;
 data.PP_pptsToExclude = getExclusions(data.PP_excludeRecentTravellers);
 [data.PP,data.PP_pptCodes] = excludePpts(data.PP,data.PP_pptCodes,data.PP_pptsToExclude);
 
+%% split NL data by location & season, then recombine
+% this is to allow us to evaluate the brightest per season/location, rather
+% than across the whole data set - 16th Dec 2026 JMaule
+
+for L = 0:1
+    for S = 1:4
+        nlCell{L+1,S} = data.NL_denoised(:,data.NL_denoised(5,:)==L & data.NL_denoised(4,:)==S)
+    end
+end
+
+data.NL_denoised_brightest = [];
+for L = 0:1
+    for S = 1:4
+        % get top 1% per location and season, assemble in one place
+        data.NL_denoised_brightest = [data.NL_denoised_brightest removeNLdarknoise(nlCell{L+1,S},99)];
+    end
+end
+
+clear L S nlCell
+
 %% 2D histogram plots, split by location and season
 
 [minLLM,maxLLM,minSLM,maxSLM,minLUM,maxLUM]=arc_2Dhist_splitByLocationAndSeason(data.GoPro,meta);
@@ -187,6 +207,9 @@ arc_saveFig([saveLocation,'4_brightFigure'],meta)
 arc_2Dhist_splitByLocationAndSeason(data.NL_denoised,meta);
 arc_saveFig([saveLocation,'SI1_2Dhist_NL','_',meta.figType],meta)
 
+% visualise the brightest - JM 16/12/2026
+arc_2Dhist_splitByLocationAndSeason(data.NL_denoised_brightest,meta);
+
 arc_2Dhist_splitByLocationAndSeason(data.HS,meta);
 arc_saveFig([saveLocation,'SI1_2Dhist_HS','_',meta.figType],meta)
 
@@ -206,6 +229,10 @@ arc_saveFig([saveLocation,'SI2_PPvsE_HS'],meta)
 meta.envLabel = 'NanoLambda';
 ppVsEnvironment(data.NL_denoised,data.PP,meta);
 arc_saveFig([saveLocation,'SI2_PPvsE_NL'],meta)
+
+% visualise the brightest - JM 16/12/2026
+meta.envLabel = 'NanoLambda';
+ppVsEnvironment(data.NL_denoised_brightest,data.PP,meta);
 
 %% Comparison across modalities
 

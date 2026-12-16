@@ -11,14 +11,14 @@ localPaths.GoProProcessedData = '';
 localPaths.GoProProcessedData_whiteSniffer = '';
 
 localPaths.NLRawData = '';
-localPaths.NLProcessedData = '';
+localPaths.NLProcessedData = 'C:\Users\Dr John Maule\GitHub\arc_whitePaper\data\processed\nanoLambda\NL_sub.csv';
 
 localPaths.HSRawData = '';
 localPaths.HSLMSImages = '';
 localPaths.HSProcessedData = '';
 
 localPaths.PPRawData = '';
-localPaths.PPProcessedData = '';
+localPaths.PPProcessedData = 'C:\Users\Dr John Maule\GitHub\arc_whitePaper\data\processed\psychophysics\resultsTable.csv';
 
 localPaths.QuestionnaireRawData = '';
 
